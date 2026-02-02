@@ -1,19 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-
-/**
- *
- * @author erividzem
- */
 public class VentanaAnimales extends javax.swing.JFrame {
-    
+   
+    private java.util.List<String> animales = new java.util.Arraylist<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAnimales.class.getName());
 
-    /**
-     * Creates new form VentanaAnimales
-     */
+
     public VentanaAnimales() {
         initComponents();
     }
@@ -39,8 +29,18 @@ public class VentanaAnimales extends javax.swing.JFrame {
         jLabel1.setText("Animal");
 
         btnAgregar.setText("Agregar");
+        btnAgregar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAgregarActionPerformed(evt);
+            }
+        });
 
         btnGenerar.setText("Generar XML");
+        btnGenerar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGenerarActionPerformed(evt);
+            }
+        });
 
         txtLista.setColumns(20);
         txtLista.setRows(5);
@@ -84,6 +84,73 @@ public class VentanaAnimales extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+        // Cogemos el nombre del animal escrito por el usuario
+        String nombre = txtAnimal.getText().trim();
+        
+        if (!nombre.isEmpty()) {
+            if (animales.size() < 5) {
+                animales.add(nombre);
+                txtLista.append(nombre + "\n");
+                
+                // Limpiamos el campo para poder introducir otro animal
+                txtAnimal.setText("");
+                txtAnimal.requestFocus();
+            } else {
+                // Avisamos si ya se han añadido los 5 animales permitidos
+                javax.swing.JOptionPane.showMessageDialog(this, "Ya has introducido cinco animales");
+            }
+        } else {
+            // Aviso si el usuario no ha escrito nada
+            javax.swing.JOptionPane.showMessageDialog(this, "Introduce un nombre");
+        }
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnGenerarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarActionPerformed
+        if (animales.size() != 5) {
+            // Comprobamos que haya exactamente cinco animales antes de continuar
+            javax.swing.JOptionPane.showMessageDialog(this, "Debes de introducir cinco animales, CINCO");
+            return;
+        }
+
+        try {
+            // Creamos el documento XML desde cero
+            javax.xml.parsers.DocumentBuilderFactory factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+            javax.xml.parsers.DocumentBuilder builder = factory.newDocumentBuilder();
+            org.w3c.dom.Document doc = builder.newDocument();
+
+            // Creamos la raíz <animales>
+            org.w3c.dom.Element raiz = doc.createElement("animales");
+            doc.appendChild(raiz);
+
+            // Añadimos cada animal como un nodo hijo
+            for (String a : animales) {
+                org.w3c.dom.Element nodoAnimal = doc.createElement("animal");
+                nodoAnimal.setTextContent(a);
+                raiz.appendChild(nodoAnimal);
+            }
+
+            // Guardamos el XML en un archivo físico
+            javax.xml.transform.TransformerFactory tf = javax.xml.transform.TransformerFactory.newInstance();
+            javax.xml.transform.Transformer transformer = tf.newTransformer();
+
+            javax.xml.transform.dom.DOMSource origen = new javax.xml.transform.dom.DOMSource(doc);
+            java.io.File archivo = new java.io.File("animales.xml");
+            javax.xml.transform.stream.StreamResult destino = new javax.xml.transform.stream.StreamResult(archivo);
+
+            transformer.transform(origen, destino);
+
+            javax.swing.JOptionPane.showMessageDialog(this, "XML generado correctamente en la raíz del proyecto");
+
+        } catch (Exception ex) {
+            // Mostramos el error si algo falla durante la creación del XML
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+
+
+    }//GEN-LAST:event_btnGenerarActionPerformed
 
     /**
      * @param args the command line arguments
