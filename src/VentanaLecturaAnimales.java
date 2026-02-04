@@ -1,3 +1,12 @@
+import java.io.File;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+
 public class VentanaLecturaAnimales extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaLecturaAnimales.class.getName());
@@ -20,11 +29,19 @@ public class VentanaLecturaAnimales extends javax.swing.JFrame {
 
         btnLeer = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        panelAnimales = new java.awt.Panel();
+        panelAnimales = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(500, 400));
+        setResizable(false);
 
+        btnLeer.setFont(new java.awt.Font("Microsoft YaHei UI", 0, 24)); // NOI18N
         btnLeer.setText("Leer XML");
+        btnLeer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLeerActionPerformed(evt);
+            }
+        });
 
         panelAnimales.setLayout(new java.awt.GridLayout());
         jScrollPane1.setViewportView(panelAnimales);
@@ -33,23 +50,59 @@ public class VentanaLecturaAnimales extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(150, 150, 150)
+                .addContainerGap()
+                .addComponent(jScrollPane1)
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(166, 166, 166)
                 .addComponent(btnLeer)
-                .addContainerGap(172, Short.MAX_VALUE))
+                .addContainerGap(198, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 247, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 62, Short.MAX_VALUE)
                 .addComponent(btnLeer)
-                .addGap(41, 41, 41)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 194, Short.MAX_VALUE))
+                .addGap(36, 36, 36))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLeerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLeerActionPerformed
+        try {
+            // Carga el archivo XML desde la raíz
+            File archivo = new File("animales.xml");
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document docXML = builder.parse(archivo);
+            docXML.getDocumentElement().normalize();
+
+            NodeList lista = docXML.getElementsByTagName("animal");
+            
+            panelAnimales.removeAll(); // Limpia el contenido anterior
+            // Configuración del GridLayout:
+            panelAnimales.setLayout(new java.awt.GridLayout(lista.getLength(), 1));
+        
+            for (int i = 0; i < lista.getLength(); i++) {
+                Element e = (Element) lista.item(i);
+                String nombre = e.getTextContent().trim();
+
+           
+                ImageIcon icon = new ImageIcon(getClass().getResource("/img/" + nombre + ".png"));
+                JLabel lbl = new JLabel(nombre, icon, JLabel.LEFT);
+                panelAnimales.add(lbl);
+            }
+            
+            panelAnimales.revalidate();
+            panelAnimales.repaint();
+        } catch (Exception ex){
+            ex.printStackTrace();
+        }
+    }//GEN-LAST:event_btnLeerActionPerformed
 
     /**
      * @param args the command line arguments
@@ -79,6 +132,6 @@ public class VentanaLecturaAnimales extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLeer;
     private javax.swing.JScrollPane jScrollPane1;
-    private java.awt.Panel panelAnimales;
+    private javax.swing.JPanel panelAnimales;
     // End of variables declaration//GEN-END:variables
 }
