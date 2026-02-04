@@ -1,8 +1,9 @@
 public class VentanaAnimales extends javax.swing.JFrame {
    
-    private java.util.List<String> animales = new java.util.Arraylist<>();
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAnimales.class.getName());
+        private java.util.List<String> animales = new java.util.ArrayList<>();
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAnimales.class.getName());
+    
 
     public VentanaAnimales() {
         initComponents();
@@ -141,7 +142,7 @@ public class VentanaAnimales extends javax.swing.JFrame {
 
             transformer.transform(origen, destino);
 
-            javax.swing.JOptionPane.showMessageDialog(this, "XML generado correctamente en la raíz del proyecto");
+            javax.swing.JOptionPane.showMessageDialog(this, "XML generado correctamente en la raíz del proyecto.");
 
         } catch (Exception ex) {
             // Mostramos el error si algo falla durante la creación del XML
